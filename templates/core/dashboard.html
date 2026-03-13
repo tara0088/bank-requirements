@@ -1,0 +1,33 @@
+{% extends 'core/base.html' %}
+{% block content %}
+<h2>Dashboard</h2>
+<h3>Blood stock</h3>
+<ul>
+  {% for b in stock %}
+    <li>{{ b.name }}: {{ b.units }} units</li>
+  {% empty %}
+    <li>No blood groups yet.</li>
+  {% endfor %}
+</ul>
+<h3>Stats</h3>
+<p>Total donation requests: {{ total_donation_requests }}</p>
+<p>Approved donations: {{ approved_donations }}</p>
+<p>Total blood requests: {{ total_requests }}</p>
+<p>Approved blood requests: {{ approved_blood_requests }}</p>
+{% if user.is_donor %}
+<p><a href="{% url 'donate_blood' %}">Donate blood</a></p>
+<p><a href="{% url 'request_blood' %}">Request blood</a></p>
+<h4>Donation History</h4>
+<ul>{% for dr in donation_history %}<li>{{ dr.blood_group.name }} {{ dr.units }} - {{ dr.status }}</li>{% endfor %}</ul>
+<h4>Blood Request History</h4>
+<ul>{% for br in blood_history %}<li>{{ br.blood_group.name }} {{ br.units }} - {{ br.status }}</li>{% endfor %}</ul>
+<p>Requests made: {{ request_counts.made }}</p>
+<p>Approved: {{ request_counts.approved }} Pending: {{ request_counts.pending }} Rejected: {{ request_counts.rejected }}</p>
+{% elif user.is_patient %}
+<p><a href="{% url 'request_blood' %}">Request blood</a></p>
+<h4>Blood Request History</h4>
+<ul>{% for br in blood_history %}<li>{{ br.blood_group.name }} {{ br.units }} - {{ br.status }}</li>{% endfor %}</ul>
+<p>Requests made: {{ request_counts.made }}</p>
+<p>Approved: {{ request_counts.approved }} Pending: {{ request_counts.pending }} Rejected: {{ request_counts.rejected }}</p>
+{% endif %}
+{% endblock %}
